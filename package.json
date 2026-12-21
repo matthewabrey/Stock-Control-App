@@ -1,0 +1,19 @@
+{
+  "name": "stock-control-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Uniform, PPE and (later) workshop stock: deliveries add stock, issues to staff deduct it.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "seed": "node --disable-warning=ExperimentalWarning src/seed.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock Control</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Stock Control</h1>
+    <nav>
+      <button data-tab="stock" class="active">Stock</button>
+      <button data-tab="issue">Issue</button>
+      <button data-tab="delivery">Delivery</button>
+      <button data-tab="staff">Staff</button>
+      <button data-tab="items">Items</button>
+      <button data-tab="history">History</button>
+    </nav>
+  </header>
+
+  <div id="toast" role="status" hidden></div>
+
+  <main>
+    <!-- STOCK -->
+    <section id="tab-stock" class="tab">
+      <div class="toolbar">
+        <h2>Available to issue</h2>
+        <select id="stock-category"><option value="">All categories</option></select>
+        <label class="inline"><input type="checkbox" id="stock-low-only"> Low stock only</label>
+      </div>
+      <div id="stock-table"></div>
+    </section>
+
+    <!-- ISSUE -->
+    <section id="tab-issue" class="tab" hidden>
+      <h2>Issue stock</h2>
+      <form id="issue-form">
+        <div class="row">
+          <label>Issue to
+            <select name="to_type">
+              <option value="staff">Member of staff</option>
+              <option value="department">Department</option>
+            </select>
+          </label>
+          <label class="to-staff">Staff member
+            <input name="staff_name" list="staff-options" placeholder="Start typing a name" autocomplete="off">
+            <datalist id="staff-options"></datalist>
+          </label>
+          <label class="to-dept" hidden>Department
+            <input name="department" list="dept-options" autocomplete="off">
+            <datalist id="dept-options"></datalist>
+          </label>
+          <label>Date <input type="date" name="issued_on"></label>
+          <label>Issued by <input name="issued_by" autocomplete="name"></label>
+        </div>
+        <div class="lines"></div>
+        <button type="button" class="add-line secondary">+ Add another item</button>
+        <label>Notes <input name="notes"></label>
+        <button type="submit">Record issue</button>
+      </form>
+    </section>
+
+    <!-- DELIVERY -->
+    <section id="tab-delivery" class="tab" hidden>
+      <h2>Record a delivery</h2>
+      <form id="delivery-form">
+        <div class="row">
+          <label>Date <input type="date" name="delivered_on"></label>
+          <label>Supplier <input name="supplier"></label>
+          <label>Delivery note / ref <input name="reference"></label>
+        </div>
+        <div class="lines"></div>
+        <button type="button" class="add-line secondary">+ Add another item</button>
+        <label>Notes <input name="notes"></label>
+        <button type="submit">Record delivery</button>
+      </form>
+
+      <details>
+        <summary>Opening stock or stock-take correction</summary>
+        <form id="adjust-form">
+          <p class="hint">Use this to enter what is on the shelf when you start, or to correct a count. Use a minus number to reduce stock.</p>
+          <div class="row">
+            <label>Item <select name="item_id" class="item-select" required></select></label>
+            <label>Size <select name="item_size_id" class="size-select" required></select></label>
+            <label>Quantity (+/-) <input type="number" name="quantity" step="1" required></label>
+            <label>Reason <input name="reason" value="Opening stock" required></label>
+            <label>Date <input type="date" name="adjusted_on"></label>
+          </div>
+          <button type="submit">Save adjustment</button>
+        </form>
+      </details>
+    </section>
+
+    <!-- STAFF -->
+    <section id="tab-staff" class="tab" hidden>
+      <h2>Staff</h2>
+      <form id="staff-form" class="row">
+        <label>Name <input name="name" required></label>
+        <label>Department <input name="department" list="dept-options"></label>
+        <button type="submit">Add staff member</button>
+      </form>
+      <div class="toolbar">
+        <input id="staff-search" type="search" placeholder="Search staff">
+        <label class="inline"><input type="checkbox" id="staff-show-left"> Show staff who have left</label>
+      </div>
+      <div id="staff-table"></div>
+      <div id="staff-history"></div>
+    </section>
+
+    <!-- ITEMS -->
+    <section id="tab-items" class="tab" hidden>
+      <h2>Items and sizes</h2>
+      <form id="item-form" class="row">
+        <label>Category <select name="category_id" class="category-select" required></select></label>
+        <label>Item name <input name="name" required></label>
+        <label>Sizes (comma separated, blank for one size) <input name="sizes" placeholder="S, M, L, XL"></label>
+        <button type="submit">Add item</button>
+      </form>
+      <form id="category-form" class="row">
+        <label>New category <input name="name" required placeholder="e.g. Workshop Consumables"></label>
+        <button type="submit" class="secondary">Add category</button>
+      </form>
+      <div id="items-table"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="tab-history" class="tab" hidden>
+      <h2>Recent issues</h2>
+      <div id="issues-table"></div>
+      <h2>Recent deliveries</h2>
+      <div id="deliveries-table"></div>
+    </section>
+  </main>
+
+  <template id="line-template">
+    <div class="row line">
+      <label>Item <select class="item-select" required></select></label>
+      <label>Size <select class="size-select" required></select></label>
+      <label>Qty <input type="number" class="qty" min="1" step="1" value="1" required></label>
+      <span class="avail"></span>
+      <button type="button" class="remove-line secondary" title="Remove">✕</button>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
